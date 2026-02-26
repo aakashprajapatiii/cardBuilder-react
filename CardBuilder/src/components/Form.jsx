@@ -1,6 +1,9 @@
 
 
-const Form = () => {
+const Form = (props) => {
+
+    let {submitHandler, name, setname, role, setrole, img, setimg, desc, setdesc } = props;
+
   return (
     <div className="formContainer">
 
@@ -10,25 +13,25 @@ const Form = () => {
 
             <div className="inputContainer">
                 <label htmlFor="name">Full name</label>
-                <input type="text" id="name" placeholder="Jhon Doe"/>
+                <input value={name} onChange={ (dets) => setname(dets.target.value) } type="text" id="name" placeholder="Jhon Doe"/>
             </div>
 
             <div className="inputContainer">
                 <label htmlFor="profession">Profession</label>
-                <input type="text" id="profession" placeholder="Developer"/>
+                <input value={role} onChange={ (dets) => setrole(dets.target.value) } type="text" id="profession" placeholder="Developer"/>
             </div>
 
             <div className="inputContainer">
                 <label htmlFor="img">Image Address</label>
-                <input type="text" id="img" placeholder="IMG URL"/>
+                <input value={img} onChange={ (dets) => setimg(dets.target.value) }  type="text" id="img" placeholder="IMG URL"/>
             </div>
 
             <div className="inputContainer">
                 <label htmlFor="description">Description</label>
-                <input type="text" id="description" placeholder="Gen AI Developer working in.."/>
+                <input value={desc} onChange={ (dets) => setdesc(dets.target.value) }  type="text" id="description" placeholder="Gen AI Developer working in.."/>
             </div>
 
-            <button>Create User Card</button>
+            <button onClick={ (dets) => {submitHandler(dets)} } >Create User Card</button>
 
         </form>
 
