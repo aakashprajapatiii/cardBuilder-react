@@ -18,10 +18,10 @@ const App = () => {
 
     setalluser([...alluser,{name, role, img, desc}]);
 
-    setname("")
-    setrole("")
-    setimg("")
-    setdesc("")
+    setname("");
+    setrole("");
+    setimg("");
+    setdesc("");
   }
 
   return (

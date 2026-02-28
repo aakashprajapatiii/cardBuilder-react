@@ -75,7 +75,6 @@ h6{
             display: flex;
             gap: 2rem;
             flex-direction: column;
-            align-items: start;
 
             h4{
                 color: var(--text-primary);
@@ -202,4 +201,43 @@ h6{
             }
         }
     }
+}
+
+
+
+@media (min-width: 900px) {
+    
+
+    .app{
+        height: 100vh;
+        flex-direction: row;
+        padding: 2rem;
+        gap: 2rem;
+
+        .formContainer{
+            padding: 3rem 2rem;
+
+            form{
+                gap: 2.5rem;
+
+                button{
+                    width: fit-content;
+                }
+            }
+        }
+
+        .cardContainer{
+            overflow: auto;
+            justify-content: start;
+
+            h4{
+                padding: 3rem 2rem;
+            }
+        }
+
+        .cardContainer::-webkit-scrollbar{
+            display: none;
+        }
+    }
+
 }

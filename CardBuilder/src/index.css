@@ -72,7 +72,6 @@ h6 {
   display: flex;
   gap: 2rem;
   flex-direction: column;
-  align-items: start;
 }
 .app .formContainer form h4 {
   color: var(--text-primary);
@@ -184,4 +183,33 @@ h6 {
 }
 .app .cardContainer .card .right button:active {
   scale: 0.95;
+}
+
+@media (min-width: 900px) {
+  .app {
+    height: 100vh;
+    flex-direction: row;
+    padding: 2rem;
+    gap: 2rem;
+  }
+  .app .formContainer {
+    padding: 3rem 2rem;
+  }
+  .app .formContainer form {
+    gap: 2.5rem;
+  }
+  .app .formContainer form button {
+    width: -moz-fit-content;
+    width: fit-content;
+  }
+  .app .cardContainer {
+    overflow: auto;
+    justify-content: start;
+  }
+  .app .cardContainer h4 {
+    padding: 3rem 2rem;
+  }
+  .app .cardContainer::-webkit-scrollbar {
+    display: none;
+  }
 }/*# sourceMappingURL=index.css.map */
