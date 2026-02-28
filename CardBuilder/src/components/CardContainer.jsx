@@ -2,13 +2,20 @@ import Card from "./Card"
 import EmptyCard from "./EmptyCard"
 
 
-const CardContainer = () => {
+const CardContainer = (props) => {
+
+  let {alluser, deleteHandler} = props;
+
   return (
     <div className='cardContainer'>
 
-      {/* <EmptyCard/> */}
+      {
+        alluser.length>0 ? alluser.map(function(user,idx){
 
-      <Card/>
+        return <Card id={idx} key={idx} user={user} deleteHandler={deleteHandler} />
+
+      }) : <EmptyCard/>
+      }
 
     </div>
   )

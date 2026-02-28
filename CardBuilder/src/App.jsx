@@ -24,12 +24,21 @@ const App = () => {
     setdesc("");
   }
 
+  function deleteHandler(idx){
+    
+    let copyuser = [...alluser];
+    copyuser.splice(idx,1);
+
+    setalluser(copyuser);
+
+  }
+
   return (
     <div className="app">
 
       <Form submitHandler={submitHandler} alluser={alluser} setalluser={setalluser} name={name} setname={setname} role={role} setrole={setrole} img={img} setimg={setimg} desc={desc} setdesc={setdesc} />
 
-      <CardContainer alluser={alluser} setalluser={setalluser}/>
+      <CardContainer alluser={alluser} deleteHandler={deleteHandler} />
 
     </div>
   )
