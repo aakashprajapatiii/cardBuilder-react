@@ -1,11 +1,20 @@
 import Form from "./components/Form"
 import CardContainer from "./components/CardContainer"
-import { useState } from "react"
+import { useState  } from "react"
 
 
 const App = () => {
 
-  const [alluser, setalluser] = useState([]);
+  const [alluser, setalluser] = useState(() => {
+  try {
+    const data = localStorage.getItem("alluser");
+    return data ? JSON.parse(data) : [];
+  } catch (error) {
+    console.error("LocalStorage Error:", error);
+    return [];
+  }
+});
+
   const [name, setname] = useState("");
   const [role, setrole] = useState("");
   const [img, setimg] = useState("");
@@ -16,7 +25,10 @@ const App = () => {
   function submitHandler(dets){
     dets.preventDefault();
 
-    setalluser([...alluser,{name, role, img, desc}]);
+    let copyuser = [...alluser,{name,role,img,desc}];
+    setalluser(copyuser);
+
+    localStorage.setItem('alluser', JSON.stringify(copyuser));
 
     setname("");
     setrole("");
@@ -28,6 +40,8 @@ const App = () => {
     
     let copyuser = [...alluser];
     copyuser.splice(idx,1);
+
+    localStorage.setItem('alluser', JSON.stringify(copyuser));
 
     setalluser(copyuser);
 
